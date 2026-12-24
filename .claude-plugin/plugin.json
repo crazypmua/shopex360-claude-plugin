@@ -1,0 +1,23 @@
+{
+  "name": "shopex360",
+  "displayName": "ShopEx360",
+  "version": "1.0.0",
+  "description": "Run your ShopEx360 online store from a conversation: products, stock, orders, storefront design, SEO, promotions and sales reports.",
+  "author": {
+    "name": "ShopEx360",
+    "url": "https://shopex360.com"
+  },
+  "homepage": "https://shopex360.com/en/mcp/",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://shopex360.com/privacy/",
+  "keywords": [
+    "e-commerce",
+    "online store",
+    "catalog",
+    "inventory",
+    "orders",
+    "crm",
+    "seo",
+    "ukraine"
+  ]
+}

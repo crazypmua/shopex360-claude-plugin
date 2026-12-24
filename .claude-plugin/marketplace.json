@@ -1,0 +1,15 @@
+{
+  "name": "shopex360",
+  "owner": {
+    "name": "ShopEx360",
+    "url": "https://shopex360.com"
+  },
+  "description": "The ShopEx360 plugin for Claude.",
+  "plugins": [
+    {
+      "name": "shopex360",
+      "source": "./",
+      "description": "Run your ShopEx360 online store from a conversation: products, stock, orders, storefront design, SEO, promotions and sales reports."
+    }
+  ]
+}
