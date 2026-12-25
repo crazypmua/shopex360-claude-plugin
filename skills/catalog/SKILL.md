@@ -1,6 +1,6 @@
 ---
 name: catalog
-description: "Add, import and edit products, categories, variants, photos and prices in a ShopEx360 store. Use when the user sends a price list, spreadsheet, product feed or product photos, or asks to change prices or descriptions. Додати товари, імпорт прайсу, категорії, фото, ціни."
+description: "Add, import and edit products, categories, photos and prices in a ShopEx360 store. Use when the user sends a price list, spreadsheet, product feed or product photos, or asks to change prices or descriptions. Додати товари, імпорт прайсу, категорії, фото, ціни."
 ---
 
 # Catalog
@@ -21,11 +21,11 @@ description: "Add, import and edit products, categories, variants, photos and pr
    - one product: `create_product`; without a category it stays a draft;
    - spreadsheet, CSV or a list in the chat: turn the rows into `products` and send them with `upsert_products`, up to 50 per call. First show how columns map to fields, three sample rows, duplicates and doubtful values, and get a yes;
    - XML feed (Rozetka, Prom, Hotline format): `import_feed` with `preview=true`, show the counts and categories, then go on with `next_offset` until `done` is true.
-3. Colour, size and volume are variants of one product: `upsert_variant`, not separate products.
-4. Goods sold by weight, length or volume, services, files, licence keys and gift certificates need `set_product_type` or `sale_type`. For weighed goods the price is per 1 kg and stock is in kg (12.5).
-5. Photos: `upload_image` takes a direct https link. For files you can reach on disk use `create_upload_link`, for a small file `upload_image_data`. Assign with `set_product_images`; `mode=append` keeps the current photos. If you cannot reach the file itself, ask the user to put it in the media library, then find it with `list_media`.
+3. Colour, size and volume are variants of one product. `get_product` shows them; new variants are added in the ShopEx360 workspace. Do not create separate products instead.
+4. Goods sold by weight, length or volume, services, files, licence keys and gift certificates need `sale_type`. For weighed goods the price is per 1 kg and stock is in kg (12.5).
+5. Photos: `upload_image` takes a direct https link. If the photo is a file and has no link, ask the user to put it in the store's media library, then find it with `list_media`. Assign with `set_product_images`; `mode=append` keeps the current photos.
 6. Prices of many products: `bulk_update_prices` for a percentage, `upsert_products` for exact values. State how many products change and show examples.
-7. Move products with `move_products`. Before `delete_products` name what will go; products with stock history are archived, not erased.
+7. To take a product off sale use `update_product` with the archived status; it asks for confirmation. Deleting products and moving many between categories is done in the workspace.
 
 ## Descriptions
 

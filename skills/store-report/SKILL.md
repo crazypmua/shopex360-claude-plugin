@@ -19,8 +19,7 @@ description: "Summarise how a ShopEx360 store is doing. Use for sales results, a
 Collect in parallel, then answer in a few lines:
 - `crm_report` with `report=sales` for today and yesterday;
 - `list_orders` with `state=new`: how many wait and how old the oldest is;
-- `list_tasks`: overdue and due today, if customer data is allowed;
-- `list_reviews` with `status=pending`.
+- `list_tasks`: overdue and due today, if customer data is allowed.
 
 Start with what needs action, then the figures. Leave out sections with nothing in them.
 

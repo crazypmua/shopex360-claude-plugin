@@ -9,7 +9,7 @@
     {
       "name": "shopex360",
       "source": "./",
-      "description": "Run your ShopEx360 online store from a conversation: products, stock, orders, storefront design, SEO, promotions and sales reports."
+      "description": "Run your ShopEx360 online store from a conversation: products, stock, orders, customers, storefront texts and theme, and sales reports."
     }
   ]
 }

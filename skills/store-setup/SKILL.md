@@ -1,6 +1,6 @@
 ---
 name: store-setup
-description: "Create a ShopEx360 online store and make it ready to sell. Use when the user wants to open or launch a store, set up contacts, delivery, payment or pickup, or asks what is left before launch. Створити або запустити інтернет-магазин, налаштувати доставку й оплату."
+description: "Create a ShopEx360 online store and make it ready to sell. Use when the user wants to open or launch a store, fill it with the first products, or asks what is left before launch. Створити або запустити інтернет-магазин, що лишилося до запуску."
 ---
 
 # Store setup
@@ -18,10 +18,9 @@ description: "Create a ShopEx360 online store and make it ready to sell. Use whe
 
 1. Check `list_stores`: `businesses` and `creatable_company_ids` show where a store can be created. With no eligible business, the user registers one at https://shopex360.com first.
 2. Ask in one message for what is missing: name, address in Latin letters, what they sell, language (uk or en), currency (UAH, USD or EUR), country. Suggest an address from the name. Create it with `create_store`.
-3. Collect facts for `update_store_profile`: city, phone, email, messengers, hours, delivery, payment, returns, warranty. Trust pages, the FAQ and structured data are built from them, so skip what the user did not say.
-4. Delivery and payment: `list_integrations` shows what is installed and what is missing. `switch_integration` turns methods on, `configure_integration` changes ordinary settings, `add_pickup_point` adds a pickup address. API keys and tokens are entered only in the workspace: never ask for them in the chat, and if the user pastes one, do not use it and advise replacing it.
-5. Continue with products (skill `catalog`) and the look of the site (skill `store-design`).
+3. Fill it: products (skill `catalog`), stock (skill `stock`), theme, texts and logo (skill `store-design`).
+4. Contacts, delivery, payment, pickup points and returns are set up in the ShopEx360 workspace. Say which of them the store needs. API keys and tokens are entered only there: never ask for them in the chat, and if the user pastes one, do not use it and advise replacing it.
 
 ## Ready to sell
 
-Check with the tools and answer with a short list of done and missing: at least one active product with a price, photo and stock; a delivery method and a payment method switched on; contacts and returns filled in; the design published. End with the one next step that matters most.
+Check with the tools: at least one active product with a price, photo and stock, and the design published. You cannot see delivery, payment, contacts and returns here, so ask the user to check them in the workspace. Answer with a short list of done, missing and to check, and the one next step that matters most.

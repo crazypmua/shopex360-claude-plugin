@@ -2,7 +2,7 @@
   "mcpServers": {
     "shopex360": {
       "type": "http",
-      "url": "https://mcp.shopex360.com/mcp"
+      "url": "https://mcp.shopex360.com/mcp/directory"
     }
   }
 }

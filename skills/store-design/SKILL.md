@@ -1,6 +1,6 @@
 ---
 name: store-design
-description: "Change how a ShopEx360 store looks: theme, home page, banners, texts, header, menu, logo, pages, landing pages and forms. Use when the user wants to edit or redesign the site or add a page. Дизайн магазину, тема, банер, шапка, меню, сторінка, лендинг."
+description: "Change how a ShopEx360 store looks: theme, texts, banner wording and logo. Use when the user wants to change the wording or the logo, switch the theme, see a preview or publish the draft. Дизайн магазину, тема, тексти, банер, логотип."
 ---
 
 # Store design
@@ -18,20 +18,10 @@ description: "Change how a ShopEx360 store looks: theme, home page, banners, tex
 
 All changes go to a draft. Buyers see nothing until `publish_design`.
 
-## Small changes
-
-1. `get_design` gives text ids, sections, the header and `draft_version`. Pass `draft_version` when saving. On `draft_changed` someone edited the draft meanwhile: read it again and apply only your change.
-2. Use the narrowest tool: `update_design_texts` for wording, `update_section` for one section, `set_block_style` for its look, `add_block` for a ready block from `list_block_templates`, `update_header` for the header and footer, `update_menu` for menu items, `set_theme_logo` for the logo.
-3. Replace a whole layout with `update_home_layout` or `update_page_layout` only when the task needs it. Check it with `validate_layout` first.
-4. Pages: `create_page`, then `update_page_settings`; `hide=["header","footer"]` makes a landing page. A blog or news section is `create_infosystem` and `add_info_item`. Replace every "[Замініть: …]" placeholder with facts from the user.
-5. Forms: `list_forms`, `create_form`, `place_form`.
-
-## A new look
-
-1. Read `get_design_skills` and `get_theme_requirements`.
-2. Ask about the business, buyers, and two or three sites the user likes and what exactly they like there. Describe two or three different directions in words and let the user choose.
-3. `create_theme` on the Universal base, then `create_design_brief` with `theme` set to the new id. Pass the same `theme` in every design call. The cart, filters, forms and other functions stay; change the look through styles, texts, sections and settings.
-4. Run `audit_design_originality` and `validate_theme` and fix the errors.
+1. `get_design` gives text ids, sections and `draft_version`. Pass `draft_version` when saving. On `draft_changed` someone edited the draft meanwhile: read it again and apply only your change.
+2. Wording: `update_design_texts`. Logo: `set_theme_logo` with an image from `list_media` or `upload_image`.
+3. Another theme: show the choice from `list_themes`, agree on one, then `install_theme`.
+4. Layout, header, menu, new pages and forms are edited in ShopEx Studio in the workspace. Say so, and offer to prepare the texts for them.
 
 ## Show and publish
 
