@@ -7,8 +7,8 @@ description: "Change how a ShopEx360 store looks: theme, texts, banner wording a
 
 ## Rules for every call
 
-- Start with `list_stores`. Use only the `store_id` it returns and the tools in that store's `allowed_tools`. If the user has several stores and did not name one, ask which.
-- If the ShopEx360 tools are missing, ask the user to connect ShopEx360 on the plugin's Connectors tab. If only some are missing, the role, the plan or the permissions chosen when connecting do not allow them: say so.
+- Start with `list_stores`. Use only the `store_id` it returns and the tools it lists for that store. If the user has several stores and did not name one, ask which.
+- If the ShopEx360 tools are missing, ask the user to connect ShopEx360 on the plugin's Connectors tab. If only some are missing, the user's role, plan or the access chosen when connecting does not include them: say so.
 - When a tool returns `confirmation_required`, pass its question to the user. Repeat the same call with `confirmation` only after a clear yes.
 - Fields ending in `_minor` are in minor units (12500 = 125.00). Prices you send are in the store currency (125.00).
 - After an error or a timeout, read the current state before trying again. Report partial failures row by row.
